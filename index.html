@@ -1,0 +1,455 @@
+<style>
+
+body{
+background-color:black;
+}
+
+h1{
+color:red;
+}
+
+p{
+color:white;
+}
+
+</style>
+
+<h1>Hello Bro 😄</h1>
+
+<style>
+
+body{
+background-color:black;
+color:white;
+text-align:center;
+font-family:Arial;
+}
+
+<style>
+
+body{
+background-color:black;
+color:white;
+text-align:center;
+font-family:Arial;
+}
+
+.page{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.box{
+background-color:#333;
+width:300px;
+padding:20px;
+margin:50px auto;
+border-radius:10px;
+}
+
+.game{
+background-color:red;
+width:200px;
+padding:20px;
+margin:20px auto;
+border-radius:10px;
+font-size:25px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin-top:10px;
+}
+
+button{
+padding:10px;
+margin-top:10px;
+cursor:pointer;
+}
+
+</style>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="page active">
+
+<div class="box">
+
+<h2>Login Page</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="date" id="dob">
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+</div>
+
+</div>
+
+<!-- GAME PAGE -->
+<div id="gamePage" class="page">
+
+<div class="game">
+🎮 Game 1
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+let name = document.getElementById("name").value;
+let dob = document.getElementById("dob").value;
+
+if(name == "" || dob == ""){
+document.getElementById("msg").innerHTML = "Please fill all details 😄";
+return;
+}
+
+// LOGIN HIDE
+document.getElementById("login").style.display = "none";
+
+// GAME SHOW
+document.getElementById("gamePage").style.display = "block";
+
+}
+
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Casino Style Page</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      min-height:100vh;
+      color:white;
+    }
+
+    .overlay{
+      width:100%;
+      min-height:100vh;
+      backdrop-filter: blur(2px);
+      padding:15px;
+    }
+
+    /* TOP BAR */
+
+    .topbar{
+      background: linear-gradient(90deg,#0d2d3a,#073d32);
+      border:2px solid gold;
+      border-radius:20px;
+      padding:12px 15px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 0 15px rgba(255,215,0,0.5);
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:bold;
+      color:gold;
+      text-shadow:0 0 10px orange;
+    }
+
+    .coins{
+      background:#111;
+      padding:8px 16px;
+      border-radius:20px;
+      border:1px solid gold;
+      color:#fff;
+      font-weight:bold;
+    }
+
+    /* JACKPOT */
+
+    .jackpot{
+      margin-top:25px;
+      background:linear-gradient(to bottom,#ff0000,#a30000);
+      border:4px solid gold;
+      border-radius:25px;
+      text-align:center;
+      padding:20px;
+      box-shadow:0 0 25px orange;
+    }
+
+    .jackpot h1{
+      font-size:45px;
+      color:gold;
+      text-shadow:0 0 20px yellow;
+    }
+
+    .jackpot p{
+      margin-top:10px;
+      font-size:18px;
+      color:white;
+    }
+
+    /* SEARCH */
+
+    .search{
+      margin-top:20px;
+      display:flex;
+      gap:10px;
+    }
+
+    .search input{
+      flex:1;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      outline:none;
+      font-size:16px;
+    }
+
+    .search button{
+      background:gold;
+      color:black;
+      border:none;
+      padding:14px 20px;
+      border-radius:12px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    /* GAME GRID */
+
+    .games{
+      margin-top:25px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:15px;
+    }
+
+    .card{
+      background:rgba(0,0,0,0.6);
+      border:2px solid gold;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+      box-shadow:0 0 15px rgba(255,215,0,0.3);
+    }
+
+    .card:hover{
+      transform:scale(1.05);
+    }
+
+    .card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+
+    .card h3{
+      text-align:center;
+      padding:12px;
+      color:gold;
+    }
+
+    /* FOOTER */
+
+    .footer{
+      position:fixed;
+      bottom:0;
+      left:0;
+      width:100%;
+      background:#071b24;
+      border-top:2px solid gold;
+      display:flex;
+      justify-content:space-around;
+      padding:12px 0;
+    }
+
+    .footer div{
+      text-align:center;
+      color:white;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+  <div class="topbar">
+    <div class="logo">777 SLOTS</div>
+    <div class="coins">💰 1,101,179</div>
+  </div>
+
+  <div class="jackpot">
+    <h1>JACKPOT</h1>
+    <p>100% Random & Provably Fair</p>
+  </div>
+
+  <div class="search">
+    <input type="text" placeholder="Search game...">
+    <button>Search</button>
+  </div>
+
+  <div class="games">
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Number Game</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.game-box{
+    width:320px;
+    background:rgba(255,0,0,0.9);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 20px red;
+}
+
+.game-box h1{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.game-box p{
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+#coins{
+    font-size:28px;
+    color:yellow;
+    margin-bottom:15px;
+}
+
+#number{
+    font-size:70px;
+    margin:20px 0;
+    color:#fff;
+    text-shadow:0 0 15px yellow;
+}
+
+button{
+    padding:14px 30px;
+    font-size:22px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:white;
+    color:black;
+    font-weight:bold;
+}
+
+button:hover{
+    background:yellow;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game-box">
+
+    <h1>🎮 Number Game</h1>
+
+    <p>Click Play</p>
+
+    <div id="coins">🪙 Coins: 100</div>
+
+    <div id="number">?</div>
+
+    <button onclick="playGame()">Play Now</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+let coins = 100;
+
+function playGame(){
+
+    let randomNumber = Math.floor(Math.random() * 10) + 1;
+
+    document.getElementById("number").innerHTML = randomNumber;
+
+    if(randomNumber > 5){
+
+        coins += 10;
+
+        document.getElementById("result").innerHTML =
+        "🎉 Number 5 se bada aaya! +10 Coins";
+
+    }else{
+
+        coins -= 8;
+
+        document.getElementById("result").innerHTML =
+        "😢 Number 5 se chhota aaya! -8 Coins";
+
+    }
+
+    document.getElementById("coins").innerHTML =
+    "🪙 Coins: " + coins;
+
+}
+
+</script>
+
+</body>
+</html><img src="./image.png">
+
